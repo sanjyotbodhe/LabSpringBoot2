@@ -1,0 +1,25 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: Independent Makers Marketplace
+
+  # File-backed relational H2 database (PostgreSQL compatibility mode) so records survive restarts
+  # with zero manual setup. Override via SPRING_PROFILES_ACTIVE=postgres or SPRING_DATASOURCE_* env vars.
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./data/independent_makers_marketplace;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:org.h2.Driver}
+
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
